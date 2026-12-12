@@ -1,0 +1,38 @@
+{
+  "targets": {
+    "domainControllers": ["DC01", "DC02"],
+    "fileServers": ["FS01"],
+    "clients": ["WIN11"]
+  },
+  "disk": {
+    "yellowFreePercent": 20,
+    "redFreePercent": 10,
+    "trendDays": 7
+  },
+  "services": {
+    "domainController": ["NTDS", "DNS", "Netlogon", "KDC"],
+    "fileServer": ["LanmanServer"]
+  },
+  "time": {
+    "yellowSeconds": 120,
+    "redSeconds": 300
+  },
+  "backup": {
+    "enabled": true,
+    "yellowDays": 1,
+    "redDays": 3
+  },
+  "eventLog": {
+    "hours": 24,
+    "logs": ["System", "Directory Service"]
+  },
+  "hygiene": {
+    "severity": "Yellow"
+  },
+  "email": {
+    "enabled": false,
+    "smtpServer": "",
+    "from": "",
+    "to": []
+  }
+}

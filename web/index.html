@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AdminKit — AD &amp; Server Automation</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/background.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/nimbus.css" />
+</head>
+<body>
+  <!-- Full-screen decorative sky background (no clouds) -->
+  <div class="sky-bg" aria-hidden="true">
+    <div class="sky-blob blob-1"></div>
+    <div class="sky-blob blob-2"></div>
+    <div class="sky-blob blob-3"></div>
+    <div class="sky-blob blob-4"></div>
+    <svg class="sky-waves" viewBox="0 0 1440 180" preserveAspectRatio="none">
+      <path fill="rgba(186, 230, 253, 0.45)" d="M0,96 C320,160 640,32 960,96 C1200,144 1360,80 1440,64 L1440,180 L0,180 Z"></path>
+      <path fill="rgba(125, 211, 252, 0.3)" d="M0,128 C360,64 720,176 1080,112 C1260,80 1380,112 1440,128 L1440,180 L0,180 Z"></path>
+    </svg>
+  </div>
+
+  <!-- Sign-in (shown until /api/me says we have a session) -->
+  <div id="login-screen" class="modal-backdrop login-screen hidden" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <form class="modal login-form" onsubmit="App.login(event)">
+      <h3 id="login-title">Sign in to AdminKit</h3>
+      <p class="help-text">Use an account that is allowed to run AdminKit, for example <strong>DOMAIN\Administrator</strong> (a Domain Admins member).</p>
+      <label for="login-user">Username</label>
+      <input id="login-user" autocomplete="username" required />
+      <label for="login-pass">Password</label>
+      <input id="login-pass" type="password" autocomplete="current-password" required />
+      <div id="login-error" class="alert alert-error hidden" aria-live="polite"></div>
+      <div class="actions" style="justify-content: flex-end;">
+        <button id="btn-login" type="submit" class="btn-primary">Sign in</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- First-visit Welcome Screen -->
+  <div id="welcome-screen" class="welcome-screen hidden">
+    <div class="card welcome-card">
+      <div id="welcome-nimbus" style="margin: 0 auto 12px;"></div>
+      <h1>Hi! I'm Nimbus, your AdminKit guide.</h1>
+      <p class="help-text" style="margin-top: 10px;">
+        <strong>People engine</strong> manages staff accounts when people join, move, or leave.<br/>
+        <strong>Health engine</strong> checks your servers every day and reports green, yellow, or red.
+      </p>
+      <button class="btn-primary" onclick="Tour.startFromWelcome()">Go ahead</button>
+    </div>
+  </div>
+
+  <!-- Main Application -->
+  <div id="main-app" class="container hidden">
+    <header class="card">
+      <div>
+        <h1>AdminKit</h1>
+        <div class="subtitle">People Engine (Joiner / Mover / Leaver) &amp; Server Health Engine</div>
+      </div>
+      <div class="header-actions">
+        <span id="signed-in-as" class="help-text"></span>
+        <button class="btn-secondary btn-sm" onclick="Tour.start()">Help / Tour</button>
+        <button id="btn-logout" class="btn-secondary btn-sm" onclick="App.logout()">Sign out</button>
+      </div>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-people" class="tab active" onclick="App.switchTab('people')">People Engine (JML)</button>
+      <button id="tab-health" class="tab" onclick="App.switchTab('health')">Server Health Engine</button>
+    </div>
+
+    <section id="people-tab" class="card">
+      <h2>People Engine (CSV Input)</h2>
+      <p class="help-text">Load your staff CSV, preview the Dry-run plan first, then click Execute changes.</p>
+
+      <div class="csv-hints" aria-label="CSV column help">
+        <span class="hint-chip">Action <span class="hint-q" title="Join, Move, or Leave">?</span></span>
+        <span class="hint-chip">FirstName / LastName <span class="hint-q" title="Required for Join rows">?</span></span>
+        <span class="hint-chip">Username <span class="hint-q" title="Required for Move and Leave rows">?</span></span>
+        <span class="hint-chip">Department <span class="hint-q" title="Must match config/departments.json">?</span></span>
+        <span class="hint-chip">Manager <span class="hint-q" title="Manager username in Active Directory">?</span></span>
+      </div>
+
+      <div class="toolbar">
+        <button id="btn-load-sample" class="btn-secondary" onclick="App.loadSample()">Load sample CSV</button>
+        <label class="btn btn-secondary">
+          Upload CSV file
+          <input type="file" accept=".csv" style="display:none" onchange="App.uploadCsv(event)" />
+        </label>
+        <button class="btn-secondary" onclick="App.clearCsv()">Clear</button>
+      </div>
+
+      <textarea id="csv-input" aria-label="People Engine CSV Input" oninput="App.updateCsvState()">Action,FirstName,LastName,Username,Department,JobTitle,Manager,EffectiveDate
+Join,Nimal,Perera,,Sales,Sales Executive,kamal.silva,2026-12-01
+Move,,,nimal.perera,Finance,Finance Assistant,sunil.fernando,2026-12-05
+Leave,,,nimal.perera,,,,2026-12-10</textarea>
+
+      <div class="actions">
+        <button id="btn-dryrun" class="btn-primary" onclick="App.runPeople(false)">Dry-run plan (Safe)</button>
+        <button id="btn-execute" class="btn-danger" disabled onclick="document.getElementById('confirm-modal').classList.remove('hidden')">Execute changes</button>
+      </div>
+
+      <p id="execute-hint" class="lock-hint hidden" aria-live="polite"></p>
+
+      <div id="people-error" class="alert alert-error hidden" aria-live="polite"></div>
+      <div id="people-results" aria-live="polite"></div>
+    </section>
+
+    <section id="health-tab" class="card hidden">
+      <h2>Server Health Engine (Read-Only)</h2>
+      <p id="health-help" class="help-text">Checks the servers listed in config\health.json without changing anything.</p>
+      <button id="btn-health" class="btn-primary" onclick="App.runHealth()">Run checks</button>
+      <div id="health-error" class="alert alert-error hidden" aria-live="polite"></div>
+      <div id="health-results" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- Confirm Execution Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h3>Are you sure you want to apply changes?</h3>
+      <p class="help-text" style="margin-top:8px;">This will make real changes in Active Directory and on the File Server based on your CSV.</p>
+      <div class="actions" style="justify-content: flex-end;">
+        <button class="btn-secondary" onclick="document.getElementById('confirm-modal').classList.add('hidden')">Cancel</button>
+        <button class="btn-danger" onclick="document.getElementById('confirm-modal').classList.add('hidden'); App.runPeople(true)">Yes, apply changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spotlight Tour Box -->
+  <div id="tour-box" class="tour-box hidden" role="dialog" aria-label="Guided Tour">
+    <h3 id="tour-title"></h3>
+    <p id="tour-text" class="help-text" style="margin-top:6px;"></p>
+    <div class="actions" style="justify-content: space-between; margin-top: 10px;">
+      <button class="btn-secondary btn-sm" onclick="Tour.finish()">Skip</button>
+      <div style="display:flex; gap:6px;">
+        <button id="tour-back" class="btn-secondary btn-sm" onclick="Tour.back()">Back</button>
+        <button id="tour-next" class="btn-primary btn-sm" onclick="Tour.next()">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Always-on Nimbus Guide -->
+  <aside class="nimbus-guide" aria-label="Nimbus Guide">
+    <div id="guide-nimbus" onclick="if(Guide.minimized) Guide.toggleMinimize()" style="cursor:pointer;"></div>
+    <div id="guide-bubble" class="guide-bubble">
+      <div id="guide-text" aria-live="polite">Step 1: Load the sample CSV or upload your own file.</div>
+      <div class="guide-controls">
+        <button id="btn-guide-toggle" class="btn-secondary btn-sm" onclick="Guide.toggleEnabled()">Guide: On</button>
+        <button id="btn-guide-min" class="btn-secondary btn-sm" onclick="Guide.toggleMinimize()">Minimize</button>
+      </div>
+    </div>
+  </aside>
+
+  <script src="/js/nimbus.js"></script>
+  <script src="/js/guide.js"></script>
+  <script src="/js/tour.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

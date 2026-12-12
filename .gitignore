@@ -1,0 +1,19 @@
+# Real config files (never commit environment-specific values)
+config/settings.json
+config/departments.json
+config/health.json
+
+# Logs, reports, welcome sheets, and state
+logs/
+reports/
+welcome/
+*.log
+undo-info.json
+actions.csv
+health-history.csv
+daily-report.html
+summary.html
+
+# Backups of the real config, and local tool settings
+config/*.bak
+.claude/

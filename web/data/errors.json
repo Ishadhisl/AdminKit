@@ -1,0 +1,27 @@
+[
+  {
+    "match": "Cannot bind argument to parameter 'Target'",
+    "friendly": "This row is missing a name or username.",
+    "hint": "For Join rows, fill FirstName and LastName. For Move or Leave rows, fill Username."
+  },
+  {
+    "match": "Unknown Department",
+    "friendly": "The department in your CSV is not in departments.json.",
+    "hint": "Check the spelling (for example: Sales, Finance, IT) or add it to config/departments.json."
+  },
+  {
+    "match": "Protected account",
+    "friendly": "This account is protected and cannot be changed.",
+    "hint": "Remove built-in admin accounts (like Administrator or krbtgt) from your CSV."
+  },
+  {
+    "match": "not found",
+    "friendly": "A user or manager in this row was not found in Active Directory.",
+    "hint": "Check that the Username and Manager spelling match Active Directory."
+  },
+  {
+    "match": "Failed to fetch",
+    "friendly": "Cannot reach the AdminKit backend server.",
+    "hint": "Make sure Start-AkWebServer.ps1 is running in PowerShell."
+  }
+]

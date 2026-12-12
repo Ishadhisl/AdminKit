@@ -1,0 +1,22 @@
+[
+  {
+    "target": "#btn-load-sample",
+    "title": "1. Load or Upload CSV",
+    "text": "Start by loading the sample CSV or uploading your own staff list."
+  },
+  {
+    "target": "#btn-dryrun",
+    "title": "2. Preview with Dry-Run",
+    "text": "Always run Dry-run plan first. It shows what would happen without changing anything."
+  },
+  {
+    "target": "#btn-execute",
+    "title": "3. Execute Changes",
+    "text": "Once the plan looks right, Execute changes unlocks so you can apply it."
+  },
+  {
+    "target": "#tab-health",
+    "title": "4. Server Health Engine",
+    "text": "Switch here anytime to run read-only health checks on your servers."
+  }
+]

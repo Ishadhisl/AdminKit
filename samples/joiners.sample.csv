@@ -1,0 +1,4 @@
+Action,FirstName,LastName,Username,Department,JobTitle,Manager,EffectiveDate
+Join,Nimal,Perera,,Sales,Sales Executive,kamal.silva,2026-12-01
+Move,,,nimal.perera,Finance,Finance Assistant,sunil.fernando,2026-12-05
+Leave,,,nimal.perera,,,,2026-12-10

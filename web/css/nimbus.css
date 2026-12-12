@@ -1,0 +1,56 @@
+.nimbus-wrap {
+  width: 96px;
+  height: 96px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nimbus-svg { width: 100%; height: 100%; overflow: visible; }
+.nimbus-swirl, .nimbus-sparkles, .nimbus-sweat, .nimbus-happy-eyes { opacity: 0; }
+
+/* Idle: slow float + occasional blink */
+.nimbus-state-idle .nimbus-body-group { animation: nimbusFloat 3.6s ease-in-out infinite; }
+.nimbus-state-idle .nimbus-eyelid { animation: nimbusBlink 4.5s infinite; transform-origin: center; }
+
+/* Greeting: bounce + talking mouth */
+.nimbus-state-greeting .nimbus-body-group { animation: nimbusBounce 0.9s ease-in-out 2; }
+.nimbus-state-greeting .nimbus-mouth { animation: nimbusTalk 0.35s ease-in-out infinite alternate; transform-origin: 50px 60px; }
+
+/* Talking */
+.nimbus-state-talking .nimbus-mouth { animation: nimbusTalk 0.3s ease-in-out infinite alternate; transform-origin: 50px 60px; }
+
+/* Working: eyes look side to side + wind swirl spins */
+.nimbus-state-working .nimbus-pupils { animation: nimbusLook 1.4s ease-in-out infinite alternate; }
+.nimbus-state-working .nimbus-swirl { opacity: 1; animation: nimbusSpin 1.2s linear infinite; transform-origin: 84px 28px; }
+
+/* Success: jump + happy closed-eye smile + sparkles */
+.nimbus-state-success .nimbus-body-group { animation: nimbusJump 0.7s ease-out 1; }
+.nimbus-state-success .nimbus-eyes-open { opacity: 0; }
+.nimbus-state-success .nimbus-happy-eyes { opacity: 1; }
+.nimbus-state-success .nimbus-sparkles { opacity: 1; animation: nimbusSparkle 1.2s ease-in-out infinite alternate; }
+
+/* Oops: gentle shake + sweat drop */
+.nimbus-state-oops .nimbus-body-group { animation: nimbusShake 0.5s ease-in-out 2; }
+.nimbus-state-oops .nimbus-sweat { opacity: 1; animation: nimbusSweat 1.5s ease-in infinite; }
+
+/* Health moods */
+.nimbus-state-health-green .nimbus-eyes-open { opacity: 0; }
+.nimbus-state-health-green .nimbus-happy-eyes { opacity: 1; }
+.nimbus-state-health-yellow .nimbus-pupils { transform: translateX(3px); }
+.nimbus-state-health-red .nimbus-sweat { opacity: 1; }
+
+@keyframes nimbusFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes nimbusBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes nimbusJump { 0% { transform: translateY(0); } 40% { transform: translateY(-16px); } 100% { transform: translateY(0); } }
+@keyframes nimbusTalk { 0% { transform: scaleY(0.6); } 100% { transform: scaleY(1.25); } }
+@keyframes nimbusLook { 0% { transform: translateX(-3px); } 100% { transform: translateX(3px); } }
+@keyframes nimbusSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes nimbusSparkle { 0% { transform: scale(0.85); opacity: 0.6; } 100% { transform: scale(1.1); opacity: 1; } }
+@keyframes nimbusShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@keyframes nimbusSweat { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(6px); opacity: 0.2; } }
+@keyframes nimbusBlink { 0%, 92%, 100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .nimbus-wrap * { animation: none !important; }
+}

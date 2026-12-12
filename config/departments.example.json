@@ -1,0 +1,20 @@
+{
+  "Sales": {
+    "ou": "OU=Sales,OU=Staff,DC=lab,DC=local",
+    "groups": ["GG-Sales", "GG-VPN-Users"],
+    "sharedFolders": ["Sales-Share"],
+    "license": "M365_BUSINESS_STANDARD"
+  },
+  "Finance": {
+    "ou": "OU=Finance,OU=Staff,DC=lab,DC=local",
+    "groups": ["GG-Finance"],
+    "sharedFolders": ["Finance-Share"],
+    "license": "M365_BUSINESS_STANDARD"
+  },
+  "IT": {
+    "ou": "OU=IT,OU=Staff,DC=lab,DC=local",
+    "groups": ["GG-IT", "GG-VPN-Users"],
+    "sharedFolders": ["IT-Share"],
+    "license": "M365_BUSINESS_PREMIUM"
+  }
+}

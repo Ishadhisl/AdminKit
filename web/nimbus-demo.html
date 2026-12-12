@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Nimbus Mascot States Demo</title>
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/background.css" />
+  <link rel="stylesheet" href="/css/app.css" />
+  <link rel="stylesheet" href="/css/nimbus.css" />
+</head>
+<body>
+  <div class="sky-bg" aria-hidden="true">
+    <div class="sky-blob blob-1"></div>
+    <div class="sky-blob blob-2"></div>
+    <div class="sky-blob blob-3"></div>
+    <div class="sky-blob blob-4"></div>
+  </div>
+  <div class="container">
+    <div class="card">
+      <h1>Nimbus Mascot — All States</h1>
+      <p class="subtitle">Click any button to preview Nimbus's animation state.</p>
+      <div id="demo-nimbus" style="margin: 24px 0;"></div>
+      <div class="actions">
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','idle')">Idle</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','greeting')">Greeting</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','talking')">Talking</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','working')">Working</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','success')">Success</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','oops')">Oops</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','health-green')">Health Green</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','health-yellow')">Health Yellow</button>
+        <button class="btn-secondary" onclick="Nimbus.setState('demo-nimbus','health-red')">Health Red</button>
+      </div>
+    </div>
+  </div>
+  <script src="/js/nimbus.js"></script>
+  <script>Nimbus.render('demo-nimbus', 'idle');</script>
+</body>
+</html>

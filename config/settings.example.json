@@ -1,0 +1,30 @@
+{
+  "domain": "lab.local",
+  "adServer": "",
+  "domainControllers": ["DC01", "DC02"],
+  "fileServer": "FS01",
+  "homeRoot": "\\\\FS01\\Home$",
+  "archiveRoot": "\\\\FS01\\Archive$",
+  "disabledOu": "OU=Disabled-Users,DC=lab,DC=local",
+  "protectedAccounts": [
+    "Administrator",
+    "Guest",
+    "krbtgt"
+  ],
+  "protectedGroups": [
+    "Domain Admins",
+    "Enterprise Admins",
+    "Schema Admins",
+    "Administrators"
+  ],
+  "usernameFormat": "first.last",
+  "passwordLength": 16,
+  "retentionDays": 30,
+  "honorEffectiveDate": true,
+  "m365": {
+    "enabled": false,
+    "provider": "mock"
+  },
+  "logFolder": "logs",
+  "welcomeFolder": "welcome"
+}

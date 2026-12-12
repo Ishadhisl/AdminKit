@@ -1,0 +1,67 @@
+{
+  "people.csvEmpty": {
+    "text": "Step 1: Load the sample CSV or upload your own file.",
+    "target": "#btn-load-sample",
+    "nimbus": "talking"
+  },
+  "people.csvLoaded": {
+    "text": "Step 2: Press Dry-run plan. It only shows what WOULD happen. Nothing changes.",
+    "target": "#btn-dryrun",
+    "nimbus": "talking"
+  },
+  "people.dryRunWorking": {
+    "text": "Checking your file... one moment.",
+    "target": null,
+    "nimbus": "working"
+  },
+  "people.dryRunOk": {
+    "text": "Step 3: Read the plan. If it looks right, press Execute changes.",
+    "target": "#btn-execute",
+    "nimbus": "success"
+  },
+  "people.dryRunFail": {
+    "text": "Check the error message below and fix your CSV, then try Dry-run again.",
+    "target": "#csv-input",
+    "nimbus": "oops"
+  },
+  "people.csvEdited": {
+    "text": "You changed the CSV, so run the Dry-run plan again.",
+    "target": "#btn-dryrun",
+    "nimbus": "talking"
+  },
+  "people.executeWorking": {
+    "text": "Applying your approved changes... one moment.",
+    "target": null,
+    "nimbus": "working"
+  },
+  "people.executeOk": {
+    "text": "All done! Your staff changes are complete.",
+    "target": null,
+    "nimbus": "success"
+  },
+  "people.executeFail": {
+    "text": "Something went wrong. Read the hint below and check Technical details.",
+    "target": null,
+    "nimbus": "oops"
+  },
+  "health.beforeRun": {
+    "text": "Press Run checks to see how your servers are doing.",
+    "target": "#btn-health",
+    "nimbus": "talking"
+  },
+  "health.working": {
+    "text": "Checking all servers safely (read-only)... one moment.",
+    "target": null,
+    "nimbus": "working"
+  },
+  "health.afterRunGreen": {
+    "text": "All servers are Green (healthy)! Click any server card to see details.",
+    "target": null,
+    "nimbus": "health-green"
+  },
+  "health.afterRunWarn": {
+    "text": "Some servers need attention (Yellow = warning, Red = problem). Click one to see why.",
+    "target": null,
+    "nimbus": "health-red"
+  }
+}
