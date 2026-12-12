@@ -322,10 +322,10 @@ Describe 'Running from another computer (settings.adServer + -Credential)' {
 
     It 'Completes a short adServer name with the domain (Kerberos needs the full name)' {
         $m = Get-Module AdminKit
-        & $m { Resolve-AkAdServer -Server 'SVR1DC' -Domain 'nextgencampus.com' } | Should Be 'SVR1DC.nextgencampus.com'
+        & $m { Resolve-AkAdServer -Server 'DC1' -Domain 'lab.local' } | Should Be 'dc1.lab.local'
         & $m { Resolve-AkAdServer -Server 'dc1.lab.local' -Domain 'other.com' } | Should Be 'dc1.lab.local'
-        & $m { Resolve-AkAdServer -Server '192.168.77.10' -Domain 'nextgencampus.com' } | Should Be '192.168.77.10'
-        & $m { Resolve-AkAdServer -Server '' -Domain 'nextgencampus.com' } | Should Be ''
+        & $m { Resolve-AkAdServer -Server '10.0.0.10' -Domain 'lab.local' } | Should Be '10.0.0.10'
+        & $m { Resolve-AkAdServer -Server '' -Domain 'lab.local' } | Should Be ''
     }
 
     It 'Sends every AD call to adServer with the signed-in account' {
@@ -432,7 +432,7 @@ Describe 'People Engine -Execute path (Active Directory cmdlets stubbed)' {
 Describe 'Health checks from a computer outside the domain' {
     It 'Reads the clock offset from real w32tm output (an array of lines)' {
         $m = Get-Module AdminKit
-        $ok = @('Tracking SVR1DC.nextgencampus.com [192.168.77.10:123].', 'Collecting 1 samples.', 'The current time is 12/12/2026 11:07:37 AM.', '11:07:37, -02.5000313s')
+        $ok = @('Tracking dc1.lab.local [10.0.0.10:123].', 'Collecting 1 samples.', 'The current time is 12/12/2026 11:07:37 AM.', '11:07:37, -02.5000313s')
         $off = & $m { param($o) ConvertFrom-AkW32tmOutput -Output $o } $ok
         [math]::Round($off, 2) | Should Be 2.5
         $bad = @('Tracking DC01 [10.0.0.1:123].', 'Collecting 1 samples.', '11:07:37, error: 0x800705B4')
@@ -443,7 +443,7 @@ Describe 'Health checks from a computer outside the domain' {
         $m = Get-Module AdminKit
         $cred = New-Object System.Management.Automation.PSCredential('LAB\tester', (ConvertTo-SecureString 'not-a-real-password' -AsPlainText -Force))
         (& $m { param($c) Get-AkRemoteAuth -Server 'svr1dc.lab.local' -Credential $c } $cred).Authentication | Should Be 'Kerberos'
-        (& $m { param($c) Get-AkRemoteAuth -Server '192.168.77.10' -Credential $c } $cred).ContainsKey('Authentication') | Should Be $false
+        (& $m { param($c) Get-AkRemoteAuth -Server '10.0.0.10' -Credential $c } $cred).ContainsKey('Authentication') | Should Be $false
         (& $m { param($c) Get-AkRemoteAuth -Server 'svr1dc.lab.local' } $null).Count | Should Be 0
     }
 

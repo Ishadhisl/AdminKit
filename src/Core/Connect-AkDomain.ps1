@@ -1,7 +1,7 @@
 function Resolve-AkAdServer {
     <#
     .SYNOPSIS
-        Returns the AD server name to use: a short name such as "SVR1DC" becomes "SVR1DC.<domain>".
+        Returns the AD server name to use: a short name such as "DC1" becomes "DC1.<domain>".
     .DESCRIPTION
         From a computer outside the domain, Kerberos only finds the domain for a FULL server name. With a short
         name every AD call first spends ~10 seconds failing over to NTLM. IP addresses and names that already
