@@ -13,6 +13,8 @@ function Test-AkWebCredential {
         PSCustomObject with Ok (bool), User (DOMAIN\user when Ok), Reason (why it failed) and Credential
         (only with -Server, else $null).
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingConvertToSecureStringWithPlainText', '', Justification = 'The Web UI sign-in form delivers the password as text. It is turned into a PSCredential only to check it against Active Directory and is never logged.')]
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingUsernameAndPasswordParams', '', Justification = 'These two values come straight from the Web UI sign-in form as text, not from a PSCredential.')]
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)] [string]$UserName,

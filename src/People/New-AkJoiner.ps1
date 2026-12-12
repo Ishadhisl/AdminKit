@@ -3,6 +3,7 @@ function New-AkJoiner {
     .SYNOPSIS
         Onboards a new user (AD account, department groups, home folder, optional M365 license, welcome sheet).
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingConvertToSecureStringWithPlainText', '', Justification = 'The temporary password is generated here by New-AkPassword and must be handed to New-ADUser as a SecureString. It is never logged.')]
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory)] [PSCustomObject]$Row,

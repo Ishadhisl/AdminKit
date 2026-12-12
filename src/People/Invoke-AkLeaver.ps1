@@ -3,6 +3,7 @@ function Invoke-AkLeaver {
     .SYNOPSIS
         Offboards a user safely: disables account, resets password, saves undo-info.json, removes groups, moves to Disabled OU. Never deletes.
     #>
+    [Diagnostics.CodeAnalysis.SuppressMessageAttribute('PSAvoidUsingConvertToSecureStringWithPlainText', '', Justification = 'A random password is generated here by New-AkPassword to lock the leaver out, and must be handed to Set-ADAccountPassword as a SecureString. It is never logged or stored.')]
     [CmdletBinding(SupportsShouldProcess)]
     param(
         [Parameter(Mandatory)] [PSCustomObject]$Row,
