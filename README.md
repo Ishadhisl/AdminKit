@@ -61,6 +61,8 @@ By default the server only answers on `http://localhost:8080/`. `-AllowRemote` l
 4. Allow TCP 9389 (AD Web Services), 445 (shares), 5985 (WinRM, for the Health checks) and 88/389 from this PC to the DC.
 5. Start the Web UI and sign in with a domain account. Changes run as that account, which is kept in memory only, for the life of the session.
 
+Step-by-step instructions for running it day to day, with troubleshooting: [docs/RUNNING.md](docs/RUNNING.md) (Sinhala: [docs/RUNNING.si.md](docs/RUNNING.si.md)).
+
 ## Tests
 
 ```powershell

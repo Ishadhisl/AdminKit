@@ -143,10 +143,12 @@ Leave,,,nimal.perera,,,,2026-12-10</textarea>
 
   <!-- Always-on Nimbus Guide -->
   <aside class="nimbus-guide" aria-label="Nimbus Guide">
-    <div id="guide-nimbus" onclick="if(Guide.minimized) Guide.toggleMinimize()" style="cursor:pointer;"></div>
+    <div id="guide-nimbus" onclick="if(!Guide.enabled || Guide.minimized) Guide.wake()" title="Click the cloud to bring the guide back" style="cursor:pointer;"></div>
     <div id="guide-bubble" class="guide-bubble">
-      <div id="guide-text" aria-live="polite">Step 1: Load the sample CSV or upload your own file.</div>
+      <div id="guide-text" aria-live="polite" onclick="Guide.repeat()" title="Click to hear this again" style="cursor:pointer;">Step 1: Load the sample CSV or upload your own file.</div>
+      <div id="guide-sound-hint" class="help-text hidden" role="status" style="margin-top:6px;color:var(--red);"></div>
       <div class="guide-controls">
+        <button id="btn-guide-sound" class="btn-secondary btn-sm" onclick="Guide.toggleSound()" aria-pressed="true">Sound: On</button>
         <button id="btn-guide-toggle" class="btn-secondary btn-sm" onclick="Guide.toggleEnabled()">Guide: On</button>
         <button id="btn-guide-min" class="btn-secondary btn-sm" onclick="Guide.toggleMinimize()">Minimize</button>
       </div>

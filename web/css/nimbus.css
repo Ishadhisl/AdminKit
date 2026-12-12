@@ -54,3 +54,7 @@
 @media (prefers-reduced-motion: reduce) {
   .nimbus-wrap * { animation: none !important; }
 }
+
+/* While the guide is reading its text aloud the cloud's mouth moves, whatever its mood. */
+.nimbus-speaking .nimbus-mouth { animation: nimbusTalk 0.3s ease-in-out infinite alternate; transform-origin: 50px 60px; }
+@media (prefers-reduced-motion: reduce) { .nimbus-speaking .nimbus-mouth { animation: none; } }
